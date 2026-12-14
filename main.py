@@ -4,7 +4,7 @@ app = FastAPI(title="Dad GPT")
 
 @app.get("/")
 async def home():
-return {
+    return {
 "status": "online",
 "assistant": "Dad GPT",
 "message": "Ready to connect!"
@@ -12,4 +12,4 @@ return {
 
 @app.get("/health")
 async def health():
-return {"healthy": True}
+    return {"healthy": True}
