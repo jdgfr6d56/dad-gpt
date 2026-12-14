@@ -1,6 +1,6 @@
 fastapi
 uvicorn
-twilio
+twilio-agent-connect[server,gpt-live]
 websockets
 openai
 python-dotenv
