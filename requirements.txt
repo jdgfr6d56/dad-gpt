@@ -1,0 +1,6 @@
+fastapi
+uvicorn
+twillo
+websockets
+openai
+python-dotenv
