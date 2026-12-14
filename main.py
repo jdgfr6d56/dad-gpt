@@ -46,11 +46,11 @@ app = FastAPI(title="Dad GPT")
 
 
 @app.get("/")
-    async def home():
+async def home():
     return {
-    "status": "online",
-    "assistant": "Dad GPT",
-    "message": "Voice connection configured!"
+        "status": "online",
+        "assistant": "Dad GPT",
+        "message": "Voice connection configured!"
 }
 
 
