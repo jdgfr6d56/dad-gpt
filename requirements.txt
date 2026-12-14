@@ -1,6 +1,6 @@
 fastapi
 uvicorn
-twillo
+twilio
 websockets
 openai
 python-dotenv
