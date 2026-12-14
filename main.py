@@ -61,8 +61,8 @@ async def health():
 
 if __name__ == "__main__":
     server = TACFastAPIServer(
-     tac=tac,
-     voice_channel=voice_channel,
-     app=app,
-)
-server.start()
+        tac=tac,
+        voice_channel=voice_channel,
+        app=app,
+    )
+    server.start()
