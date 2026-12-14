@@ -188,7 +188,6 @@ async def bandwidth_answer():
 </Response>'''
     return Response(content=xml, media_type="application/xml")
 
-
 @app.websocket("/bandwidth/stream")
 async def bandwidth_stream(websocket: WebSocket):
     await websocket.accept()
@@ -239,15 +238,29 @@ async def bandwidth_stream(websocket: WebSocket):
                 await asyncio.gather(openai_reader, return_exceptions=True)
     except WebSocketDisconnect:
         print("Bandwidth media WebSocket disconnected")
-    except Exception as exc:
-        print(f"Voice bridge failed: {type(exc).__name__}")
+        except Exception as exc:
+        response = getattr(exc, "response", None)
+        status = getattr(response, "status_code", "unknown")
+        body = getattr(response, "body", "No response body")
+
+        if isinstance(body, bytes):
+            body = body.decode("utf-8", errors="replace")
+
+        body = str(body)[:1000]
+
+        api_key = os.getenv("OPENAI_API_KEY", "")
+        if api_key:
+            body = body.replace(api_key, "[REDACTED]")
+
+        print(
+            f"Voice bridge failed: {type(exc).__name__}; "
+            f"status={status}; response={body}"
+        )
+
         try:
             await websocket.close(code=1011, reason="Voice bridge error")
         except Exception:
             pass
-    finally:
-        await openai_client.close()
-
 
 if __name__ == "__main__":
     import uvicorn
